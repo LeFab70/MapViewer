@@ -6,16 +6,27 @@
 //
 
 import SwiftUI
-
+import SwiftData
 struct ContentView: View {
+    var location=LocationManager.shared
+    @Query(sort: \Message.date, order: .reverse) var messages: [Message]
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            MapView()
+                .tabItem {
+                    //Image(systemName: "map")                 
+                    Label("Map", systemImage: "map")
+                }
+            
+            MessageView()
+                .tabItem {
+                   //Image(systemName: "message")
+                   Label("Message", systemImage: "message")
+                }
+                .badge(messages.count)
+            
         }
-        .padding()
+        
     }
 }
 
